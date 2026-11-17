@@ -67,7 +67,7 @@ public class AppointmentService {
         return appointmentRepository.findByCustomerCustomerId(customerId);
     }
 
-    public void delete(Long id) {
+    public static void delete(Long id) {
         if (!appointmentRepository.existsById(id)) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "Appointment not found");
