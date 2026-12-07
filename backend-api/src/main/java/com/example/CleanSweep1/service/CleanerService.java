@@ -4,7 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.CleanSweep1.dto.CleanerRegistrationRequest;
 import com.example.CleanSweep1.entity.Cleaner;
+import com.example.CleanSweep1.entity.Customer;
 import com.example.CleanSweep1.repository.CleanerRepository;
 
 
@@ -44,4 +46,33 @@ public class CleanerService {
         existing.setHourlyRate(updated.getHourlyRate());
         return cleanerRepository.save(existing);
     }
+
+    public Cleaner login(String email, String password) {
+        Cleaner cleaner = cleanerRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+        if (!cleaner.getPassword().equals(password)) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Invalid email or password");
+        }
+        return cleaner;
+    }
+    public Cleaner register(CleanerRegistrationRequest request) {
+        Cleaner cleaner = new Cleaner();
+        cleaner.setFirstName(request.firstName());
+        cleaner.setLastName(request.lastName());
+        cleaner.setEmail(request.email());
+        cleaner.setBusinessName(request.businessName());
+        cleaner.setBusinessDescription(request.businessDescription());
+        cleaner.setPhone(request.phone());
+        cleaner.setStreetAddress(request.streetAddress());
+        cleaner.setZipCode(request.zipCode());
+        cleaner.setCity(request.city());
+        cleaner.setState(request.state());
+        cleaner.setSpecialties(request.specialties());
+        cleaner.setHourlyRate(request.hourlyRate());
+        cleaner.setPassword(request.password());
+        return create(cleaner);
+    }
+    
 }

@@ -43,7 +43,7 @@
           <h3>Personal Information</h3>
           <div class="form-group">
             <label for="firstName">First Name</label><br>
-            <input type="text" id="firstName" placeholder="John">
+            <input type="text" id="firstName" >
           </div>
           <div class="form-group">
             <label for="lastName">Last Name</label><br>
@@ -121,10 +121,8 @@
 
               
             </div>
-            <button type="button" class="btn btn-primary btn-large"
-            onclick="registerProvider()" style=" margin-top: 1.5rem;">
-            Create Cleaner Account
-        </button>
+            <button type="submit" class="btn btn-primary btn-large">
+            register as cleaner </button>
         <p class="text-center mt-4">
           "Already have an account?"
           <a href="login.html" style="color:var(--primary-color); font-weight: 600; 
@@ -145,15 +143,7 @@
       </p>
     </div>
   </footer>
-  <script>
-    function registerProvider() {
-      
-      
-        window.location.href = 'dashboard.html';
-      
-    }
-  </script>
-
+ 
   </body> 
 
 </html> 
