@@ -16,12 +16,16 @@
           <input type="password" class="form-control" id="password" name="password" required>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">Log In</button>
-      </form>
+<button type="submit" class="btn btn-primary btn-lg w-100 mt-2">Login as Customer</button>
+<button type="submit" formaction="/cleaners/login" class="btn btn-outline-dark btn-lg w-100 mt-2">Login as Cleaner</button>
+</form>
 
-      <p class="mt-4 mb-0 text-center text-body-secondary">
-        New here? <a href="/customers/new">Create a profile</a>
-      </p>
+<p class="mt-4 mb-1 text-center text-body-secondary">
+  New customer? <a href="/customers/new">Create a profile</a>
+</p>
+<p class="mb-0 text-center text-body-secondary">
+  New cleaner? <a href="/cleaners/new">Join as a cleaner</a>
+</p>
     </div>
   </div>
 </div>

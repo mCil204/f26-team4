@@ -9,9 +9,23 @@ import jakarta.servlet.http.HttpSession;
 @ControllerAdvice
 public class GlobalModelAttributes {
 
+    @ModelAttribute("userRole")
+    public String userRole(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            return "";
+        }
+        if (session.getAttribute("customerId") != null) {
+            return "customer";
+        }
+        if (session.getAttribute("cleanerId") != null) {
+            return "cleaner";
+        }
+        return "";
+    }
+
     @ModelAttribute("signedIn")
     public boolean signedIn(HttpServletRequest request) {
-        HttpSession session = request.getSession(false);
-        return session != null && session.getAttribute("customerId") != null;
+        return !userRole(request).isEmpty();
     }
 }

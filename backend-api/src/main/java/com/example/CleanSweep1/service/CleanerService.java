@@ -4,7 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+//import com.example.CleanSweep1.dto.CleanerRegistrationRequest;
 import com.example.CleanSweep1.entity.Cleaner;
+//import com.example.CleanSweep1.entity.Customer;
 import com.example.CleanSweep1.repository.CleanerRepository;
 
 
@@ -18,7 +20,11 @@ public class CleanerService {
     }
 
     public Cleaner create(Cleaner cleaner) {
-        cleaner.setCleanerId(null); // make sure the DB generates the ID
+        if (cleanerRepository.existsByEmail(cleaner.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Email already exists");
+        }
+        cleaner.setCleanerId(null);
         return cleanerRepository.save(cleaner);
     }
 
@@ -29,7 +35,12 @@ public class CleanerService {
     }
 
     public Cleaner update(Long id, Cleaner updated) {
-        Cleaner existing = getById(id); // throws 404 if missing
+        Cleaner existing = getById(id); 
+        if (!existing.getEmail().equalsIgnoreCase(updated.getEmail()) &&
+                cleanerRepository.existsByEmail(updated.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Email already exists");
+        }
         existing.setFirstName(updated.getFirstName());
         existing.setLastName(updated.getLastName());
         existing.setEmail(updated.getEmail());
@@ -44,4 +55,17 @@ public class CleanerService {
         existing.setHourlyRate(updated.getHourlyRate());
         return cleanerRepository.save(existing);
     }
+
+    public Cleaner login(String email, String password) {
+        Cleaner cleaner = cleanerRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+        if (cleaner.getPassword() == null || !cleaner.getPassword().equals(password)) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Invalid email or password");
+        }
+        return cleaner;
+    }
+    
+
 }

@@ -15,12 +15,14 @@
             <div class="container">
                 <a class="navbar-brand fw-bold" href="/">CleanSweep</a>
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link ${(active == 'home')?then('active', '')}" href="/">Home</a></li>
-                    <#if signedIn!false>
-                        <li class="nav-item"><a class="nav-link ${(active == 'browse')?then('active', '')}" href="/browse">Browse</a></li>
-                        <li class="nav-item"><a class="nav-link ${(active == 'profile')?then('active', '')}" href="/profile">Profile</a></li>
-                    </#if>
-                </ul>
+    <li class="nav-item"><a class="nav-link ${(active == 'home')?then('active', '')}" href="/">Home</a></li>
+    <#if (userRole!'') == 'customer'>
+        <li class="nav-item"><a class="nav-link ${(active == 'browse')?then('active', '')}" href="/browse">Browse</a></li>
+        <li class="nav-item"><a class="nav-link ${(active == 'profile')?then('active', '')}" href="/profile">Profile</a></li>
+    <#elseif (userRole!'') == 'cleaner'>
+        <li class="nav-item"><a class="nav-link ${(active == 'profile')?then('active', '')}" href="/cleaner/profile">Profile</a></li>
+    </#if>
+</ul>
                 <#if signedIn!false>
                     <form method="post" action="/logout" class="d-inline">
                         <button type="submit" class="btn btn-outline-primary">Log Out</button>
