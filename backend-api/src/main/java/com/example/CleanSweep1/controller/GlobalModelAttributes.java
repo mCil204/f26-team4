@@ -23,4 +23,9 @@ public class GlobalModelAttributes {
         }
         return "";
     }
+
+    @ModelAttribute("signedIn")
+    public boolean signedIn(HttpServletRequest request) {
+        return !userRole(request).isEmpty();
+    }
 }
