@@ -74,6 +74,9 @@
                 <#if c.businessDescription?has_content>
                   <p class="mb-0 text-body-secondary">${c.businessDescription?truncate(140, '...')}</p>
                 </#if>
+                <#if (userRole!'')=='customer'>
+                  <a class="btn btn-primary mt-3" href="/cleaners/${c.cleanerId?c}/book">Book Now</a>
+                </#if>
               </div>
             </article>
           <#else>
