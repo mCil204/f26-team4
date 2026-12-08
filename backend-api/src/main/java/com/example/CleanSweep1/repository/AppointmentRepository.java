@@ -13,4 +13,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
 
     boolean existsByCleanerCleanerIdAndAppointmentDateAndStartTimeAndStatus(
             Long cleanerId, LocalDate appointmentDate, LocalTime startTime, String status);
+    boolean existsByCleanerCleanerIdAndAppointmentDateAndStatusAndStartTimeLessThanAndEndTimeGreaterThan(
+        Long cleanerId, LocalDate appointmentDate, String status,
+        LocalTime endTime, LocalTime startTime);
 }
