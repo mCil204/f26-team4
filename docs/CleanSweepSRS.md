@@ -52,7 +52,7 @@
     And I can view my profile
   ```
 
-- **US‑2 — <Browse cleaners by pricing and location>**  
+- **US‑2 — <Browse cleaners by preferences>**  
   _Story:_ As a customer, I want to browse cleaners by pricing and location so that I can find cleaners that best fit my needs
   _Acceptance:_
   ```gherkin
@@ -85,11 +85,11 @@
   ```
   
 ### 2.2 Provider (Cleaner) Stories
-- **US-20 — Create and update cleaner profile**  
-  _Story:_ As a cleaner, I want to create and update my profile so that I can attract clients.  
+- **US-20 — Create cleaner profile**  
+  _Story:_ As a cleaner, I want to create my profile so that I can attract clients.  
   _Acceptance:_
   ```gherkin
-  Scenario: Create and update cleaner profile
+  Scenario: Create cleaner profile
     Given I do not have a profile
     When  I provide my details and submit the form
     Then  my profile should be created 
@@ -106,14 +106,14 @@
     Then  the services should be saved, visible and understood to customers
   ```
 
-- **US‑30 — Cancel appointments**  
-  _Story:_ As a cleaner, I want to cancel appointments so that I can focus on other appointments  
+- **US‑30 — edit and update profile**  
+  _Story:_ As a cleaner, I want to edit and update my profile so that my information is up to date.
   _Acceptance:_
   ```gherkin
   Scenario: Cancel appointments
     Given I am logged in as a cleaner
-    When  I am offered an appointment that is out of my scope or doesn't seem worth pursuing 
-    Then  I should be able to cancel the appointment 
+    When  I am seeing outdated information about my business 
+    Then  I should be able to edit and update my profile 
   ```
 
 ---
