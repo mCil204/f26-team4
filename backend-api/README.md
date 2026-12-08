@@ -97,5 +97,5 @@ Content-Type: application/json
 ## Render
 will take a while to deploy, so, please be patient. Thank you
 
-Render url: https://f26-team4.onrender.com/api
-
+Render url: https://f26-team4.onrender.com/
+local production: http://localhost:8080/
