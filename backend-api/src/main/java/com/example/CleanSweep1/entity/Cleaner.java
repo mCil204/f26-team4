@@ -1,5 +1,7 @@
 package com.example.CleanSweep1.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -29,6 +31,7 @@ public class Cleaner {
     private String email;
 
     @NotBlank (message = "password is required")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
      @NotBlank(message = "business name is required")
