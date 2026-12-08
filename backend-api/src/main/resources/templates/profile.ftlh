@@ -23,7 +23,10 @@
             </#if>
           </dd>
         </dl>
-        <a class="btn btn-outline-dark" href="/profile/edit">Edit Profile</a>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark" href="/profile/edit">Edit Profile</a>
+          <a class="btn btn-primary" href="/appointments">Appointments</a>
+        </div>
       </div>
     </div>
   </div>
