@@ -4,9 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.example.CleanSweep1.dto.CleanerRegistrationRequest;
+//import com.example.CleanSweep1.dto.CleanerRegistrationRequest;
 import com.example.CleanSweep1.entity.Cleaner;
-import com.example.CleanSweep1.entity.Customer;
+//import com.example.CleanSweep1.entity.Customer;
 import com.example.CleanSweep1.repository.CleanerRepository;
 
 
@@ -20,7 +20,11 @@ public class CleanerService {
     }
 
     public Cleaner create(Cleaner cleaner) {
-        cleaner.setCleanerId(null); // make sure the DB generates the ID
+        if (cleanerRepository.existsByEmail(cleaner.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Email already exists");
+        }
+        cleaner.setCleanerId(null);
         return cleanerRepository.save(cleaner);
     }
 
@@ -31,7 +35,12 @@ public class CleanerService {
     }
 
     public Cleaner update(Long id, Cleaner updated) {
-        Cleaner existing = getById(id); // throws 404 if missing
+        Cleaner existing = getById(id); 
+        if (!existing.getEmail().equalsIgnoreCase(updated.getEmail()) &&
+                cleanerRepository.existsByEmail(updated.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Email already exists");
+        }
         existing.setFirstName(updated.getFirstName());
         existing.setLastName(updated.getLastName());
         existing.setEmail(updated.getEmail());
@@ -51,28 +60,12 @@ public class CleanerService {
         Cleaner cleaner = cleanerRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Invalid email or password"));
-        if (!cleaner.getPassword().equals(password)) {
+        if (cleaner.getPassword() == null || !cleaner.getPassword().equals(password)) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
         return cleaner;
     }
-    public Cleaner register(CleanerRegistrationRequest request) {
-        Cleaner cleaner = new Cleaner();
-        cleaner.setFirstName(request.firstName());
-        cleaner.setLastName(request.lastName());
-        cleaner.setEmail(request.email());
-        cleaner.setBusinessName(request.businessName());
-        cleaner.setBusinessDescription(request.businessDescription());
-        cleaner.setPhone(request.phone());
-        cleaner.setStreetAddress(request.streetAddress());
-        cleaner.setZipCode(request.zipCode());
-        cleaner.setCity(request.city());
-        cleaner.setState(request.state());
-        cleaner.setSpecialties(request.specialties());
-        cleaner.setHourlyRate(request.hourlyRate());
-        cleaner.setPassword(request.password());
-        return create(cleaner);
-    }
     
+
 }
