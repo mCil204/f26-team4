@@ -19,6 +19,7 @@
     <#if (userRole!'') == 'customer'>
         <li class="nav-item"><a class="nav-link ${(active == 'browse')?then('active', '')}" href="/browse">Browse</a></li>
         <li class="nav-item"><a class="nav-link ${(active == 'profile')?then('active', '')}" href="/profile">Profile</a></li>
+        <li class="nav-item"><a class="nav-link ${(active == 'appointments')?then('active', '')}" href="/appointments">Appointments</a></li>
     <#elseif (userRole!'') == 'cleaner'>
         <li class="nav-item"><a class="nav-link ${(active == 'profile')?then('active', '')}" href="/cleaner/profile">Profile</a></li>
     </#if>
