@@ -53,120 +53,120 @@ public class CleanerForm {
         return firstName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFirstName(String v) {
+        this.firstName = v;
     }
 
     public String getLastName() {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setLastName(String v) {
+        this.lastName = v;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setEmail(String v) {
+        this.email = v;
     }
 
     public String getPhone() {
         return phone;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setPhone(String v) {
+        this.phone = v;
     }
 
     public String getBusinessName(){
         return businessName;
     }
 
-    public void setBusinessName(String businessName) {
-        this.businessName = businessName;
+    public void setBusinessName(String v) {
+        this.businessName = v;
     }
 
     public String getBusinessDescription() {
         return businessDescription;
     }
 
-    public void setBusinessDescription(String businessDescription) {
-        this.businessDescription = businessDescription;
+    public void setBusinessDescription(String v) {
+        this.businessDescription = v;
     }
 
     public String getStreetAddress() {
         return street;
     }
 
-    public void setStreetAddress(String street) {
-        this.street = street;
+    public void setStreetAddress(String v) {
+        this.street = v;
     }
 
     public String getCity() {
         return city;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setCity(String v) {
+        this.city = v;
     }
 
     public String getState() {
         return state;
     }
 
-    public void setState(String state) {
-        this.state = state;
+    public void setState(String v) {
+        this.state = v;
     }
 
     public String getZipCode() {
         return zip;
     }
 
-    public void setZipCode(String zip) {
-        this.zip = zip;
+    public void setZipCode(String v) {
+        this.zip = v;
     }
 
     public Specialties getSpecialties() {
         return specialties;
     }
 
-    public void setSpecialties(Specialties specialties) {
-        this.specialties = specialties;
+    public void setSpecialties(Specialties v) {
+        this.specialties = v;
     }
 
     public Availability getAvailability() {
         return availability;
     }
 
-    public void setAvailability(Availability availability) {
-        this.availability = availability;
+    public void setAvailability(Availability v) {
+        this.availability = v;
     }
 
     public double getHourlyRate() {
         return hourlyRate;
     }
 
-    public void setHourlyRate(double hourlyRate) {
-        this.hourlyRate = hourlyRate;
+    public void setHourlyRate(double v) {
+        this.hourlyRate = v;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPassword(String v) {
+        this.password = v;
     }
 
     public String getConfirmPassword() {
         return confirmPassword;
     }
 
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
+    public void setConfirmPassword(String v) {
+        this.confirmPassword = v;
     }
 
 }
