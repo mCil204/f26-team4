@@ -4,9 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-//import com.example.CleanSweep1.dto.CleanerRegistrationRequest;
 import com.example.CleanSweep1.entity.Cleaner;
-//import com.example.CleanSweep1.entity.Customer;
 import com.example.CleanSweep1.repository.CleanerRepository;
 
 
@@ -40,6 +38,9 @@ public class CleanerService {
                 cleanerRepository.existsByEmail(updated.getEmail())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT, "Email already exists");
+        }
+        if (updated.getPassword() != null && !updated.getPassword().isBlank()) {
+            existing.setPassword(updated.getPassword());
         }
         existing.setFirstName(updated.getFirstName());
         existing.setLastName(updated.getLastName());
