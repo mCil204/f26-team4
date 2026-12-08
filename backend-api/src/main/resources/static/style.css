@@ -35,7 +35,6 @@
   --bs-btn-font-weight: 600;
 }
  
-/* Green outline button */
 .btn-outline-primary {
   --bs-btn-color: var(--page-green);
   --bs-btn-border-color: var(--page-green);
@@ -48,7 +47,7 @@
   --bs-btn-focus-shadow-rgb: 34, 197, 94;
 }
  
-/* Black outline button */
+
 .btn-outline-dark {
   --bs-btn-hover-bg: var(--page-black);
   --bs-btn-hover-border-color: var(--page-black);
@@ -59,3 +58,4 @@
   border-top: 3px solid var(--page-green);
   color: #a3a3a3;
 }
+
