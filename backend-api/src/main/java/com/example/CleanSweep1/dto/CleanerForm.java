@@ -5,47 +5,40 @@ import com.example.CleanSweep1.entity.Specialties;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class CleanerForm {
-     @NotBlank(message = "First name is required")
-    private String firstName;
 
+    @NotBlank(message = "First name is required")
+    private String firstName;
     @NotBlank(message = "Last name is required")
     private String lastName;
-
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
-    @Size(max = 200)
+    @Size(max = 254, message = "Email is too long")
     private String email;
-
     private String phone;
-
-    @NotBlank(message = "Street address is required")
-    private String street;
-
-    @NotBlank(message = "City is required")
-    private String city;
-
-    @NotBlank(message = "State is required")
-    private String state;
-
-    @NotBlank(message = "Zip code is required")
-    private String zip;
-
     @NotBlank(message = "Business name is required")
     private String businessName;
-
-    @Size(max = 200)
     private String businessDescription;
-
+    @NotBlank(message = "Street address is required")
+    private String streetAddress;
+    @NotBlank(message = "City is required")
+    private String city;
+    @NotBlank(message = "State is required")
+    private String state;
+    @NotBlank(message = "Zip code is required")
+    private String zipCode;
+    @NotNull(message = "Choose a specialty")
     private Specialties specialties;
-
-    private double hourlyRate;
-
+    @NotNull(message = "Hourly rate is required")
+    @Positive(message = "Hourly rate must be more than 0")
+    private Double hourlyRate;
+    @NotNull(message = "Choose a day you are available")
     private Availability availability;
-
-    @Size(max = 100)
+    @Size(max = 100, message = "Password is too long")
     private String password;
     private String confirmPassword;
 
@@ -81,7 +74,7 @@ public class CleanerForm {
         this.phone = v;
     }
 
-    public String getBusinessName(){
+    public String getBusinessName() {
         return businessName;
     }
 
@@ -98,11 +91,11 @@ public class CleanerForm {
     }
 
     public String getStreetAddress() {
-        return street;
+        return streetAddress;
     }
 
     public void setStreetAddress(String v) {
-        this.street = v;
+        this.streetAddress = v;
     }
 
     public String getCity() {
@@ -122,11 +115,11 @@ public class CleanerForm {
     }
 
     public String getZipCode() {
-        return zip;
+        return zipCode;
     }
 
     public void setZipCode(String v) {
-        this.zip = v;
+        this.zipCode = v;
     }
 
     public Specialties getSpecialties() {
@@ -137,20 +130,20 @@ public class CleanerForm {
         this.specialties = v;
     }
 
+    public Double getHourlyRate() {
+        return hourlyRate;
+    }
+
+    public void setHourlyRate(Double v) {
+        this.hourlyRate = v;
+    }
+
     public Availability getAvailability() {
         return availability;
     }
 
     public void setAvailability(Availability v) {
         this.availability = v;
-    }
-
-    public double getHourlyRate() {
-        return hourlyRate;
-    }
-
-    public void setHourlyRate(double v) {
-        this.hourlyRate = v;
     }
 
     public String getPassword() {
@@ -168,5 +161,4 @@ public class CleanerForm {
     public void setConfirmPassword(String v) {
         this.confirmPassword = v;
     }
-
 }

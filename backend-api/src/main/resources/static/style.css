@@ -3,8 +3,7 @@
   --page-green-dark: #15803d;
   --page-black: #0f0f0f;
 }
- 
-/* Navbar/links */
+
 .site-nav {
   background-color: var(--page-black);
   border-bottom: 3px solid var(--page-green);
@@ -22,7 +21,6 @@
   color: var(--page-green);
 }
  
-/* Green button */
 .btn-primary {
   --bs-btn-color: #000;
   --bs-btn-bg: var(--page-green);
